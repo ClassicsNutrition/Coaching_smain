@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Musculation & Nutrition - Smain Chebab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .profile {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .profile p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #fc4a1a;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #fc4a1a;
+            border-bottom: 3px solid #fc4a1a;
+            margin-bottom: -3px;
+        }
+        
+        .content {
+            padding: 40px;
+            min-height: 400px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .workout-day {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .workout-day h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .exercise {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        
+        .exercise:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .exercise-name {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .exercise-details {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .meal {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border-left: 5px solid #fc4a1a;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .meal h3 {
+            color: #fc4a1a;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .meal ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .meal li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .meal li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #fc4a1a;
+            font-weight: bold;
+        }
+        
+        .calories {
+            display: inline-block;
+            background: #fc4a1a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .macros {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            color: white;
+        }
+        
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .macro-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .macro-item h4 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+        
+        .macro-item p {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .tips {
+            background: #e7f3ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #1e3c72;
+        }
+        
+        .tips h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .tips li:before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .info-box p {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                padding: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .exercise {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .exercise-details {
+                margin-top: 5px;
+            }
+            
+            .macro-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 Programme Prise de Masse Sèche</h1>
+            <div class="profile">
+                <p><strong>Smain Chebab</strong></p>
+                <p>1m82 | 95kg | 34 ans</p>
+                <p><strong>Objectif:</strong> Prise de masse sèche</p>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" data-tab="workout">🏋️ Entraînement</button>
+            <button class="tab" data-tab="nutrition">🍽️ Nutrition</button>
+            <button class="tab" data-tab="tips">📋 Conseils</button>
+        </div>
+        
+        <div class="content">
+            <div id="workout" class="tab-content active">
+                <h2 style="color: #fc4a1a; margin-bottom: 20px;">Programme 5 jours/semaine - Split Avancé</h2>
+                
+                <div class="highlight-box">
+                    <p>⚡ <strong>Approche masse sèche:</strong> Intensité élevée + volume modéré + cardio HIIT 2-3x/semaine</p>
+                </div>
+
+                <div class="info-box">
+                    <p><strong>⏱️ Durée des séances:</strong> 60-75 minutes musculation</p>
+                    <p><strong>⏸️ Repos:</strong> 60-90s (gros exercices) | 45-60s (isolations)</p>
+                    <p><strong>🏃 Cardio HIIT:</strong> 15-20 minutes après 2-3 séances/semaine</p>
+                </div>
+                
+                <div class="workout-day">
+                    <h3>Lundi - Pectoraux / Triceps</h3>
+                    <div class="exercise">
+                        <span class="exercise-name">Développé couché barre</span>
+                        <span class="exercise-details">4 × 6-8 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Développé incliné haltères</span>
+                        <span class="exercise-details">4 × 8-10 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Écarté poulie vis-à-vis</span>
+                        <span class="exercise-details">3 × 12-15 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Dips lestés</span>
+                        <span class="exercise-details">3 × 8-10 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Extension triceps poulie haute</span>
+                        <span class="exercise-details">3 × 12-15 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Extension nuque haltère</span>
+                        <span class="exercise-details">3 × 10-12 reps</span>
+                    </div>
+                    <p style="margin-top: 15px; font-style: italic;">+ 15min HIIT (optionnel)</p>
+                </div>
+                
+                <div class="workout-day">
+                    <h3>Mardi - Dos / Biceps</h3>
+                    <div class="exercise">
+                        <span class="exercise-name">Soulevé de terre</span>
+                        <span class="exercise-details">4 × 5-6 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Tractions lestées</span>
+                        <span class="exercise-details">4 × 6-8 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Rowing barre buste penché</span>
+                        <span class="exercise-details">4 × 8-10 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Tirage horizontal</span>
+                        <span class="exercise-details">3 × 10-12 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Curl barre EZ</span>
+                        <span class="exercise-details">4 × 10-12 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Curl incliné haltères</span>
+                        <span class="exercise-details">3 × 12-15 reps</span>
+                    </div>
+                </div>
+                
+                <div class="workout-day">
+                    <h3>Mercredi - REPOS ou Cardio Léger</h3>
+                    <p style="margin: 15px 0;">Marche active 30-45 min ou vélo léger pour la récupération active et maintien du métabolisme.</p>
+                </div>
+
+                <div class="workout-day">
+                    <h3>Jeudi - Épaules / Abdos</h3>
+                    <div class="exercise">
+                        <span class="exercise-name">Développé militaire barre</span>
+                        <span class="exercise-details">4 × 6-8 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Développé Arnold</span>
+                        <span class="exercise-details">4 × 8-10 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Élévations latérales</span>
+                        <span class="exercise-details">4 × 12-15 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Oiseau à la poulie</span>
+                        <span class="exercise-details">3 × 15 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Crunchs lestés</span>
+                        <span class="exercise-details">4 × 15-20 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Planche (différentes variantes)</span>
+                        <span class="exercise-details">4 × 45-60s</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Rotations russes lestées</span>
+                        <span class="exercise-details">3 × 20 reps</span>
+                    </div>
+                    <p style="margin-top: 15px; font-style: italic;">+ 15min HIIT</p>
+                </div>
+                
+                <div class="workout-day">
+                    <h3>Vendredi - Jambes</h3>
+                    <div class="exercise">
+                        <span class="exercise-name">Squat barre</span>
+                        <span class="exercise-details">5 × 6-8 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Fentes marchées</span>
+                        <span class="exercise-details">4 × 10-12 reps/jambe</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Presse à cuisses</span>
+                        <span class="exercise-details">4 × 10-12 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Leg curl</span>
+                        <span class="exercise-details">4 × 12-15 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Soulevé de terre jambes tendues</span>
+                        <span class="exercise-details">3 × 10-12 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Mollets debout</span>
+                        <span class="exercise-details">5 × 15-20 reps</span>
+                    </div>
+                </div>
+
+                <div class="workout-day">
+                    <h3>Samedi - Full Body / Circuit Métabolique</h3>
+                    <p style="margin: 15px 0;">Séance plus courte (45-50 min) avec exercices polyarticulaires en circuit:</p>
+                    <div class="exercise">
+                        <span class="exercise-name">Développé couché</span>
+                        <span class="exercise-details">3 × 10 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Rowing haltères</span>
+                        <span class="exercise-details">3 × 10 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Squat goblet</span>
+                        <span class="exercise-details">3 × 12 reps</span>
+                    </div>
+                    <div class="exercise">
+                        <span class="exercise-name">Développé épaules</span>
+                        <span class="exercise-details">3 × 10 reps</span>
+                    </div>
+                    <p style="margin-top: 15px; font-style: italic;">Repos 60s entre exercices, 2min entre circuits</p>
+                    <p style="margin-top: 10px; font-style: italic;">+ 20min HIIT obligatoire</p>
+                </div>
+            </div>
+            
+            <div id="nutrition" class="tab-content">
+                <h2 style="color: #fc4a1a; margin-bottom: 20px;">Plan Nutritionnel Masse Sèche - 2800 calories/jour</h2>
+                
+                <div class="highlight-box">
+                    <p>🎯 <strong>Stratégie:</strong> Léger déficit calorique + haute teneur en protéines pour préserver le muscle</p>
+                    <p>📉 Vise -0.5kg par semaine maximum pour garder la masse musculaire</p>
+                </div>
+
+                <div class="macros">
+                    <h3 style="margin-bottom: 15px;">📊 Répartition des Macros</h3>
+                    <div class="macro-grid">
+                        <div class="macro-item">
+                            <h4>Protéines</h4>
+                            <p>210g</p>
+                            <small>(2.2g/kg - priorité)</small>
+                        </div>
+                        <div class="macro-item">
+                            <h4>Glucides</h4>
+                            <p>280g</p>
+                            <small>(modérés, timing stratégique)</small>
+                        </div>
+                        <div class="macro-item">
+                            <h4>Lipides</h4>
+                            <p>75g</p>
+                            <small>(essentiels, bonne qualité)</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meal">
+                    <h3>🌅 Petit-déjeuner (7h00)</h3>
+                    <ul>
+                        <li>5 blancs d'œufs + 2 œufs entiers (omelette ou brouillés)</li>
+                        <li>80g flocons d'avoine avec cannelle</li>
+                        <li>1 poignée de myrtilles ou framboises</li>
+                        <li>Café noir ou thé vert</li>
+                    </ul>
+                    <span class="calories">≈ 550 calories</span>
+                </div>
+                
+                <div class="meal">
+                    <h3>🥗 Collation (10h30)</h3>
+                    <ul>
+                        <li>150g blanc de poulet ou dinde</li>
+                        <li>1 pomme ou poire</li>
+                        <li>10-15 amandes</li>
+                    </ul>
+                    <span class="calories">≈ 350 calories</span>
+                </div>
+                
+                <div class="meal">
+                    <h3>🍽️ Déjeuner (13h00)</h3>
+                    <ul>
+                        <li>180g de viande maigre (poulet, dinde, bœuf 5% MG) ou poisson</li>
+                        <li>150g riz basmati ou patate douce</li>
+                        <li>Légumes verts à volonté (brocoli, haricots verts, épinards)</li>
+                        <li>1 c. à soupe huile d'olive</li>
+                    </ul>
+                    <span class="calories">≈ 650 calories</span>
+                </div>
+                
+                <div class="meal">
+                    <h3>💪 Pré-training (45min avant - 17h15)</h3>
+                    <ul>
+                        <li>40g whey protein</li>
+                        <li>1 banane ou 30g flocons d'avoine</li>
+                        <li>Café noir (boost performance)</li>
+                    </ul>
+                    <span class="calories">≈ 250 calories</span>
+                </div>
+                
+                <div class="meal">
+                    <h3>⚡ Post-training (immédiat - 19h30)</h3>
+                    <ul>
+                        <li>40g whey protein</li>
+                        <li>50g dextrose ou maltodextrine (ou 2 bananes)</li>
+                    </ul>
+                    <span class="calories">≈ 350 calories</span>
+                </div>
+                
+                <div class="meal">
+                    <h3>🌙 Dîner (20h30)</h3>
+                    <ul>
+                        <li>200g de poisson blanc (cabillaud, colin) ou blanc de poulet</li>
+                        <li>100g quinoa ou riz complet</li>
+                        <li>Salade verte + légumes vapeur</li>
+                        <li>1 c. à soupe huile de colza ou noix</li>
+                    </ul>
+                    <span class="calories">≈ 550 calories</span>
+                </div>
+                
+                <div class="meal">
+                    <h3>😴 Avant coucher (22h30)</h3>
+                    <ul>
+                        <li>200g fromage blanc 0% ou skyr</li>
+                        <li>1 c. à soupe beurre d'amande</li>
+                    </ul>
+                    <span class="calories">≈ 180 calories</span>
+                </div>
+                
+                <div class="info-box">
+                    <p style="font-size: 1.3em; text-align: center;"><strong>TOTAL: ≈ 2880 calories</strong></p>
+                </div>
+
+                <div class="tips">
+                    <h3>💊 Supplémentation Recommandée</h3>
+                    <ul>
+                        <li><strong>Whey protein:</strong> Pour atteindre tes quotas protéiques facilement</li>
+                        <li><strong>Créatine monohydrate:</strong> 5g/jour (améliore force et récupération)</li>
+                        <li><strong>Oméga-3:</strong> 2-3g/jour (anti-inflammatoire, santé cardiovasculaire)</li>
+                        <li><strong>Vitamine D3:</strong> 2000-4000 UI/jour (surtout en hiver)</li>
+                        <li><strong>Multivitamines:</strong> Pour combler les carences éventuelles</li>
+                        <li><strong>BCAA (optionnel):</strong> Pendant l'entraînement si à jeun</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="tips" class="tab-content">
+                <h2 style="color: #fc4a1a; margin-bottom: 20px;">Conseils Spécifiques Masse Sèche</h2>
+                
+                <div class="tips">
+                    <h3>🔥 Stratégie Cardio HIIT</h3>
+                    <ul>
+                        <li><strong>Fréquence:</strong> 2-3 fois/semaine après musculation ou le matin à jeun</li>
+                        <li><strong>Format:</strong> 15-20 minutes (sprint 30s / repos 60s)</li>
+                        <li><strong>Méthodes:</strong> Vélo, rameur, sprints, battle ropes</li>
+                        <li><strong>Timing optimal:</strong> Après pectoraux, épaules, ou le samedi</li>
+                        <li>Évite le HIIT avant ou après jambes pour ne pas compromettre la récupération</li>
+                    </ul>
+                </div>
+
+                <div class="tips">
+                    <h3>⚖️ Gestion du Poids & Progression</h3>
+                    <ul>
+                        <li><strong>Pesée:</strong> Tous les matins à jeun, fais une moyenne hebdomadaire</li>
+                        <li><strong>Objectif:</strong> -0.5kg par semaine (pas plus pour garder le muscle)</li>
+                        <li><strong>Photos:</strong> Prends des photos tous les 15 jours (face, profil, dos)</li>
+                        <li><strong>Mesures:</strong> Tour de taille, cuisses, bras chaque semaine</li>
+                        <li>Si stagnation 2 semaines: réduis 200 calories ou ajoute 1 séance HIIT</li>
+                        <li>Si perte trop rapide: augmente de 150-200 calories (surtout glucides)</li>
+                    </ul>
+                </div>
+                
+                <div class="tips">
+                    <h3>💪 Optimisation Musculation</h3>
+                    <ul>
+                        <li><strong>Charge lourde:</strong> Garde les charges élevées pour préserver la masse</li>
+                        <li><strong>Volume:</strong> Réduis légèrement le volume si fatigue excessive</li>
+                        <li><strong>Intensité:</strong> Maintiens l'intensité, c'est le signal pour garder le muscle</li>
+                        <li><strong>Repos courts:</strong> 45-90s entre séries (effet métabolique)</li>
+                        <li><strong>Tempo contrôlé:</strong> Phase excentrique lente (3-4s) pour maximiser tension</li>
+                        <li>Si baisse de force: augmente légèrement les glucides pré-workout</li>
+                    </ul>
+                </div>
+
+                <div class="tips">
+                    <h3>🥗 Nutrition Intelligente</h3>
+                    <ul>
+                        <li><strong>Protéines prioritaires:</strong> 2.2g/kg minimum, même en déficit</li>
+                        <li><strong>Timing glucides:</strong> Concentre-les autour de l'entraînement</li>
+                        <li><strong>Lipides:</strong> Ne descends jamais sous 70g (hormones)</li>
+                        <li><strong>Fibres:</strong> 30-40g/jour pour la satiété (légumes verts)</li>
+                        <li><strong>Hydratation:</strong> 4L d'eau minimum/jour</li>
+                        <li><strong>Refeed:</strong> 1 jour/semaine avec +300 calories en glucides</li>
+                    </ul>
+                </div>
+                
+                <div class="tips">
+                    <h3>😴 Récupération & Lifestyle</h3>
+                    <ul>
+                        <li><strong>Sommeil:</strong> 7-8h minimum (crucial en sèche)</li>
+                        <li><strong>Stress:</strong> Gère ton stress (cortisol = ennemi de la sèche)</li>
+                        <li><strong>Marche quotidienne:</strong> 8000-10000 pas/jour (NEAT)</li>
+                        <li><strong>Étirements:</strong> 10-15 min post-training</li>
+                        <li><strong>Massage/foam roller:</strong> 2-3x/semaine pour récupération</li>
+                        <li>Un jour OFF complet par semaine est obligatoire</li>
+                    </ul>
+                </div>
+
+                <div class="tips">
+                    <h3>📱 Outils de Suivi</h3>
+                    <ul>
+                        <li>Application MyFitnessPal ou Yazio pour tracker les macros</li>
+                        <li>Carnet d'entraînement (charges, sensations, énergie)</li>
+                        <li>Balance connectée pour suivre les tendances</li>
+                        <li>Photos hebdomadaires dans les mêmes conditions (lumière, pose)</li>
+                        <li>Mesure du tour de taille au réveil (indicateur fiable)</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3 style="margin-bottom: 10px;">⚠️ Points Critiques à 34 ans</h3>
+                    <p style="margin: 8px 0;">• La récupération est plus importante qu'à 20 ans - respecte les jours de repos</p>
+                    <p style="margin: 8px 0;">• Privilégie la qualité du mouvement sur la charge maximale</p>
+                    <p style="margin: 8px 0;">• Échauffement articulaire de 10 min avant chaque séance (obligatoire)</p>
+                    <p style="margin: 8px 0;">• Supplémente en glucosamine/chondroïtine pour les articulations</p>
+                    <p style="margin: 8px 0;">• Écoute ton corps : douleur = stop, pas de forcing inutile</p>
+                </div>
+
+                <div class="info-box">
+                    <h3 style="color: #fc4a1a; margin-bottom: 10px;">🎯 Objectifs à 12 semaines</h3>
+                    <p>• Perte de 5-6kg de masse grasse</p>
+                    <p>• Maintien de la force sur les exercices de base</p>
+                    <p>• Amélioration de la définition musculaire</p>
+                    <p>• Tour de taille : -5 à -7 cm</p>
+                    <p>• Niveau d'énergie stable tout au long du programme</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestion des onglets
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Retirer la classe active de tous les onglets
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+
+                // Ajouter la classe active à l'onglet cliqué
+                tab.classList.add('active');
+
+                // Afficher le contenu correspondant
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+
+                // Scroll vers le haut du contenu
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
